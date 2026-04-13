@@ -18,4 +18,21 @@ defmodule SymmetricEncryptionEcto.Type.JSONTest do
     assert JSON.load(nil, nil, []) == {:ok, nil}
     assert JSON.cast(nil, []) == {:ok, nil}
   end
+
+  test "allow_plaintext: true loads cleartext JSON or ciphertext" do
+    opts = [random_iv: false, allow_plaintext: true]
+    json_str = ~s({"foo":1})
+    assert JSON.load(json_str, nil, opts) == {:ok, %{"foo" => 1}}
+
+    enc = SymmetricEncryption.fixed_encrypt(json_str)
+    assert JSON.load(enc, nil, opts) == {:ok, %{"foo" => 1}}
+  end
+
+  test "allow_plaintext: nil is strict" do
+    json_str = ~s({"foo":1})
+
+    assert_raise ArgumentError, fn ->
+      JSON.load(json_str, nil, random_iv: false, allow_plaintext: nil)
+    end
+  end
 end

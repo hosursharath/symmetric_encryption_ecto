@@ -4,7 +4,7 @@ defmodule SymmetricEncryptionEcto.MixProject do
   def project do
     [
       app: :symmetric_encryption_ecto,
-      version: "0.2.0",
+      version: "0.3.0",
       elixir: "~> 1.10",
       start_permanent: Mix.env() == :prod,
       deps: deps()
@@ -21,8 +21,7 @@ defmodule SymmetricEncryptionEcto.MixProject do
     [
       {:ecto, "~> 3.5"},
       {:jason, "~> 1.2"},
-      {:symmetric_encryption,
-       git: "https://github.com/reidmorrison/symmetric_encryption.git"}
+      {:symmetric_encryption, git: "https://github.com/reidmorrison/symmetric_encryption.git"}
     ]
   end
 end
